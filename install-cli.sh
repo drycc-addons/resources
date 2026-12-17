@@ -5,7 +5,7 @@ shopt -s expand_aliases
 PLATFORM="$(uname | tr '[:upper:]' '[:lower:]')"
 
 if [[ "${INSTALL_DRYCC_MIRROR}" == "cn" ]] ; then
-    DRYCC_BIN_URL_BASE="https://drycc-mirrors.drycc.cc/drycc-addons/resources/releases"
+    DRYCC_BIN_URL_BASE="https://mirrors.drycc.cc/drycc-addons/resources/releases"
 else
     DRYCC_BIN_URL_BASE="https://github.com/drycc-addons/resources/releases"
 fi
