@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Chart publication and consumption must stay inside the drycc Harbor project.
+#
+# Runs with host bash only: no cluster, no network, no registry login. The
+# assertions read the tracked Chart.yaml, the installer, and the Woodpecker
+# chart pipeline and fail when a chart URL points at the ownerless legacy
+# `charts`/`charts-testing` project or when the pipeline substitutes a
+# different repository for the one the installer consumes.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CHART="$ROOT/charts/resources/Chart.yaml"
+PIPELINE="$ROOT/.woodpecker/chart.yaml"
+INSTALLER="$ROOT/install.sh"
+
+EXPECTED_REPO='oci://$DRYCC_REGISTRY/$CI_REPO_OWNER/$([ -z $CI_COMMIT_TAG ] && echo charts-testing || echo charts)'
+
+fail() {
+  printf 'FAIL: %s\n' "$1" >&2
+  exit 1
+}
+
+# The installer consumes component charts from the drycc project only.
+grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc/$' "$INSTALLER" \
+  || fail "install.sh does not use the drycc Harbor project"
+
+# The chart never hardcodes a component repository: the pipeline substitutes
+# the channel-specific project so tag and non-tag builds resolve alike.
+grep -q 'repository: {{repository}}' "$CHART" \
+  || fail "Chart.yaml must keep the {{repository}} placeholder for components"
+! grep -q 'registry.drycc.cc/charts' "$CHART" \
+  || fail "Chart.yaml still references the ownerless legacy project"
+
+# Publication and dependency substitution use the same owner-scoped project.
+grep -qF "helm push \$\${CI_REPO_NAME}-\$CHART_VERSION.tgz ${EXPECTED_REPO}" "$PIPELINE" \
+  || fail "chart publication is not scoped to the repository owner"
+grep -qF "sed -i s#{{repository}}#${EXPECTED_REPO}#g" "$PIPELINE" \
+  || fail "the pipeline does not substitute {{repository}} with the owner project"
+grep -q 'helm package -u' "$PIPELINE" \
+  || fail "the pipeline must resolve dependencies before packaging"
+
+printf 'chart source assertions passed\n'
