@@ -25,9 +25,13 @@ fail() {
 grep -q 'helm_upgrade catalog $CHARTS_URL/catalog' "$INSTALLER" \
   || fail "install_catalog must resolve the catalog chart from CHARTS_URL"
 
-# The installer consumes component charts from the drycc project only.
-grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc/$' "$INSTALLER" \
-  || fail "install.sh does not use the drycc Harbor project"
+# The installer consumes component charts from the drycc-addons Harbor project:
+# resources, helmbroker, and service-catalog all publish through their own
+# pipeline's $CI_REPO_OWNER, which is drycc-addons for each of them.
+grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc-addons/$' "$INSTALLER" \
+  || fail "install.sh does not use the drycc-addons Harbor project"
+! grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc/$' "$INSTALLER" \
+  || fail "install.sh still points at the drycc project its charts never use"
 
 # The chart never hardcodes a component repository: the pipeline substitutes
 # the channel-specific project so tag and non-tag builds resolve alike.

@@ -4,7 +4,9 @@ shopt -s expand_aliases
 
 # default vars
 DRYCC_REGISTRY="${DRYCC_REGISTRY:-registry.drycc.cc}"
-CHARTS_URL=oci://registry.drycc.cc/drycc/$([ "$CHANNEL" == "stable" ] && echo charts || echo charts-testing)
+# resources, helmbroker, and service-catalog publish through their own
+# pipelines into the drycc-addons Harbor project.
+CHARTS_URL=oci://registry.drycc.cc/drycc-addons/$([ "$CHANNEL" == "stable" ] && echo charts || echo charts-testing)
 CERT_MANAGER_ENABLED="${CERT_MANAGER_ENABLED:-false}"
 PLATFORM_DOMAIN="${PLATFORM_DOMAIN:?PLATFORM_DOMAIN is required}"
 
