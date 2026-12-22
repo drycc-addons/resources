@@ -20,6 +20,11 @@ fail() {
   exit 1
 }
 
+# Service Catalog is no longer published as a Drycc chart; the installer must
+# not reference a catalog chart that cannot be resolved at install time.
+! grep -q 'install_catalog' "$INSTALLER" \
+  || fail "install_catalog still installs an unpublished catalog chart"
+
 # The installer consumes component charts from the drycc project only.
 grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc/$' "$INSTALLER" \
   || fail "install.sh does not use the drycc Harbor project"

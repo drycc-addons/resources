@@ -120,25 +120,6 @@ EOF
   echo -e "\033[32m---> Resources install completed!\033[0m"
 }
 
-# install_catalog deploys the Kubernetes Service Catalog via Helm.
-# Uses the "canary" image by default; fetches the latest stable version when CHANNEL is "stable".
-# Usage: install_catalog [helm-options...]
-function install_catalog() {
-  service_catalog_version="canary"
-  if [[ "$CHANNEL" == "stable" ]]; then
-    service_catalog_version=$(get_latest_github_release "drycc-addons/service-catalog" "^v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$")
-  fi
-
-  options=${1:-""}
-  echo -e "\033[32m---> Start install catalog...\033[0m"
-  helm_upgrade catalog $CHARTS_URL/catalog \
-    --set asyncBindingOperationsEnabled=true \
-    --set image=registry.drycc.cc/drycc-addons/service-catalog:${service_catalog_version#v} \
-    --namespace catalog \
-    --create-namespace --wait $options
-  echo -e "\033[32m---> Catalog install completed!\033[0m"
-}
-
 # install_helmbroker deploys the Helm Broker and registers it as a ClusterServiceBroker.
 # Usage: install_helmbroker [helm-options...]
 #   HELMBROKER_USERNAME - override the auto-generated broker username
@@ -205,14 +186,12 @@ fi
 
 # upgrade upgrades the resources installation using --reset-then-reuse-values.
 function upgrade {
-  install_catalog --reset-then-reuse-values
   install_helmbroker --reset-then-reuse-values
   install_resources --reset-then-reuse-values
   echo -e "\033[32m---> Upgrade complete, enjoy life...\033[0m"
 }
 
 if [[ -z "$@" ]] ; then
-  install_catalog
   install_helmbroker
   install_resources
   echo -e "\033[32m---> Installation complete, enjoy life...\033[0m"
