@@ -3,10 +3,10 @@ set -eo pipefail
 shopt -s expand_aliases
 
 # default vars
-DRYCC_REGISTRY="${DRYCC_REGISTRY:-registry.drycc.cc}"
+DRYCC_REGISTRY="${DRYCC_REGISTRY:-registry.mxcdp.com}"
 # resources, helmbroker, and service-catalog publish through their own
 # pipelines into the drycc-addons Harbor project.
-CHARTS_URL=oci://registry.drycc.cc/drycc-addons/$([ "$CHANNEL" == "stable" ] && echo charts || echo charts-testing)
+CHARTS_URL=oci://registry.mxcdp.com/drycc-addons/$([ "$CHANNEL" == "stable" ] && echo charts || echo charts-testing)
 CERT_MANAGER_ENABLED="${CERT_MANAGER_ENABLED:-false}"
 PLATFORM_DOMAIN="${PLATFORM_DOMAIN:?PLATFORM_DOMAIN is required}"
 
@@ -135,7 +135,7 @@ function install_catalog() {
   echo -e "\033[32m---> Start install catalog...\033[0m"
   helm_upgrade catalog $CHARTS_URL/catalog \
     --set asyncBindingOperationsEnabled=true \
-    --set image=registry.drycc.cc/drycc-addons/service-catalog:${service_catalog_version#v} \
+    --set image=registry.mxcdp.com/drycc-addons/service-catalog:${service_catalog_version#v} \
     --namespace catalog \
     --create-namespace --wait $options
   echo -e "\033[32m---> Catalog install completed!\033[0m"

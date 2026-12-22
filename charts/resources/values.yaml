@@ -2,7 +2,7 @@
 replicaCount: 1
 
 image:
-  repository: registry.drycc.cc/drycc-addons/resources
+  repository: registry.mxcdp.com/drycc-addons/resources
   pullPolicy: IfNotPresent
   tag: "canary"
 

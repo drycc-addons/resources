@@ -14,7 +14,7 @@ PIPELINE="$ROOT/.woodpecker/chart.yaml"
 INSTALLER="$ROOT/install.sh"
 
 PUBLISH_REPO='oci://$DRYCC_REGISTRY/$CI_REPO_OWNER/$([ -z $CI_COMMIT_TAG ] && echo charts-testing || echo charts)'
-DEPENDENCY_REPO='oci://$DRYCC_REGISTRY/drycc/$([ -z $CI_COMMIT_TAG ] && echo charts-testing || echo charts)'
+DEPENDENCY_REPO='oci://$DEV_REGISTRY/drycc/$([ -z $CI_COMMIT_TAG ] && echo charts-testing || echo charts)'
 
 fail() {
   printf 'FAIL: %s\n' "$1" >&2
@@ -29,10 +29,10 @@ grep -q 'helm_upgrade catalog $CHARTS_URL/catalog' "$INSTALLER" \
 # The installer consumes component charts from the drycc-addons Harbor project:
 # resources, helmbroker, and service-catalog all publish through their own
 # pipeline's $CI_REPO_OWNER, which is drycc-addons for each of them.
-grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc-addons/$' "$INSTALLER" \
-  || fail "install.sh does not use the drycc-addons Harbor project"
-! grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc/$' "$INSTALLER" \
-  || fail "install.sh still points at the drycc project its charts never use"
+grep -qF 'CHARTS_URL=oci://registry.mxcdp.com/drycc-addons/$' "$INSTALLER" \
+  || fail "install.sh does not use the drycc-addons Harbor project on registry.mxcdp.com"
+! grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc-addons/$' "$INSTALLER" \
+  || fail "install.sh still points at registry.drycc.cc for drycc-addons charts"
 
 # The chart never hardcodes a component repository: the pipeline substitutes
 # the channel-specific project so tag and non-tag builds resolve alike.
