@@ -18,7 +18,7 @@ spec:
       serviceAccountName: drycc-resources
       initContainers:
         - name: drycc-resources-init
-          image: registry.drycc.cc/drycc/python-dev:latest
+          image: registry.drycc.dev/drycc/python-dev:latest
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args:
             - netcat

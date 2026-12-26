@@ -1,5 +1,5 @@
 ARG CODENAME
-FROM registry.drycc.cc/drycc/base:${CODENAME}
+FROM registry.drycc.dev/drycc/base:${CODENAME}
 
 ARG DRYCC_HOME_DIR=/workspace \
   PYTHON_VERSION="3.14" \

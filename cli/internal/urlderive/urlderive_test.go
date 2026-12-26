@@ -14,9 +14,9 @@ func TestDeriveResourcesURL(t *testing.T) {
 	}{
 		{
 			name:          "basic subdomain",
-			controllerURL: "https://drycc.example.drycc.cc",
+			controllerURL: "https://drycc.example.drycc.dev",
 			overrideURL:   "",
-			expected:      "https://drycc-resources.example.drycc.cc",
+			expected:      "https://drycc-resources.example.drycc.dev",
 			expectError:   false,
 		},
 		{

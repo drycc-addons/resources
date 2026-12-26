@@ -50,7 +50,7 @@ if ($env:INSTALL_DRYCC_VERSION) {
 
 # Support mirror for China users
 if ($env:INSTALL_DRYCC_MIRROR -eq "cn") {
-    $script:DryccBinUrlBase = "https://mirrors.drycc.cc/drycc-addons/resources/releases"
+    $script:DryccBinUrlBase = "https://mirrors.drycc.dev/drycc-addons/resources/releases"
 } else {
     # FIX: The else branch was incorrectly pointing to the CN mirror.
     # It should use the original GitHub releases URL.

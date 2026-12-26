@@ -31,14 +31,14 @@ grep -q 'helm_upgrade catalog $CHARTS_URL/catalog' "$INSTALLER" \
 # pipeline's $CI_REPO_OWNER, which is drycc-addons for each of them.
 grep -qF 'CHARTS_URL=oci://registry.mxcdp.com/drycc-addons/$' "$INSTALLER" \
   || fail "install.sh does not use the drycc-addons Harbor project on registry.mxcdp.com"
-! grep -qF 'CHARTS_URL=oci://registry.drycc.cc/drycc-addons/$' "$INSTALLER" \
-  || fail "install.sh still points at registry.drycc.cc for drycc-addons charts"
+! grep -qF 'CHARTS_URL=oci://registry.drycc.dev/drycc-addons/$' "$INSTALLER" \
+  || fail "install.sh still points at registry.drycc.dev for drycc-addons charts"
 
 # The chart never hardcodes a component repository: the pipeline substitutes
 # the channel-specific project so tag and non-tag builds resolve alike.
 grep -q 'repository: {{repository}}' "$CHART" \
   || fail "Chart.yaml must keep the {{repository}} placeholder for components"
-! grep -q 'registry.drycc.cc/charts' "$CHART" \
+! grep -q 'registry.drycc.dev/charts' "$CHART" \
   || fail "Chart.yaml still references the ownerless legacy project"
 
 # Publication uses this repository's owner (drycc-addons), while valkey and

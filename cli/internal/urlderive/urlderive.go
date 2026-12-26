@@ -13,7 +13,7 @@ import (
 //
 // Examples:
 //
-//	http://drycc.example.drycc.cc      -> http://drycc-resources.example.drycc.cc
+//	http://drycc.example.drycc.dev      -> http://drycc-resources.example.drycc.dev
 //	https://drycc.example.com:8443     -> https://drycc-resources.example.com:8443
 //	http://drycc-controller.drycc      -> http://drycc-resources.drycc
 //	http://10.0.0.1:8000               -> error (IP literal not supported)

@@ -21,7 +21,7 @@ function get_latest_github_release {
   local base_url
 
   if [[ "${INSTALL_DRYCC_MIRROR}" == "cn" ]]; then
-    base_url="https://mirrors.drycc.cc/${repo}"
+    base_url="https://mirrors.drycc.dev/${repo}"
   else
     base_url="https://github.com/${repo}"
   fi
@@ -147,7 +147,7 @@ function install_catalog() {
 #   HELMBROKER_PASSWORD - override the auto-generated broker password
 function install_helmbroker {
   if [[ "${INSTALL_DRYCC_MIRROR}" == "cn" ]] ; then
-    addons_base_url="https://mirrors.drycc.cc/drycc-addons/addons"
+    addons_base_url="https://mirrors.drycc.dev/drycc-addons/addons"
   else
     addons_base_url="https://github.com/drycc-addons/addons"
   fi

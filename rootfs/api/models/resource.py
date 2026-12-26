@@ -31,8 +31,8 @@ class Resource(UuidAuditedModel):
     @property
     def scheduler(self):
         labels = {
-            "drycc.cc/app": self.app_id,
-            "drycc.cc/workspace": self.workspace_id,
+            "drycc.dev/app": self.app_id,
+            "drycc.dev/workspace": self.workspace_id,
         }
         return get_scheduler(metadata={"labels": labels, "annotations": dict(labels)})
 

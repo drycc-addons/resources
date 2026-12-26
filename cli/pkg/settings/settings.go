@@ -37,7 +37,7 @@ func FromContext(ctx context.Context) (*Settings, bool) {
 //  1. If DRYCC_RESOURCES_URL is set, it is used verbatim.
 //  2. Otherwise DRYCC_CONTROLLER_URL is used, with its first host label
 //     replaced by "drycc-resources"
-//     (e.g. http://drycc.example.drycc.cc -> http://drycc-resources.example.drycc.cc).
+//     (e.g. http://drycc.example.drycc.dev -> http://drycc-resources.example.drycc.dev).
 func LoadFromEnv() (*Settings, error) {
 	s := &Settings{
 		Token:     os.Getenv("DRYCC_TOKEN"),
